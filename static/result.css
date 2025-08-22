@@ -1,0 +1,103 @@
+/* Membuat tabel agar rapi */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px; /* Ukuran font tabel */
+}
+
+/* Membuat container untuk tabel */
+.table-container {
+    width: 100%;
+    height: 85vh; /* Atur tinggi sesuai kebutuhan */
+    overflow-x: auto; /* Scroll horizontal */
+    overflow-y: auto; /* Scroll vertikal */
+    background-color: #f9f9f9; /* Warna latar belakang */
+    border: 1px solid #ddd; /* Border */
+    padding: 10px; /* Padding di sekitar tabel */
+    box-sizing: border-box; /* Memastikan padding tidak menambah ukuran kontainer */
+    margin-bottom: 20px; /* Jarak di bawah tabel */
+}
+
+th, td {
+    padding: 12px; /* Padding sel tabel */
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+th {
+    background-color: #f2f2f2;
+    text-align: center;
+}
+
+td {
+    text-align: center;
+    vertical-align: middle !important;
+}
+
+pre {
+    white-space: pre-wrap;  /* Mempertahankan spasi dan pemisahan baris */
+}
+
+
+
+.sticky-header {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    background-color: #6a6a6a;
+    z-index: 1000; /* Pastikan berada di atas konten lain */
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+/* Styling untuk tombol */
+.btn {
+    text-decoration: none;
+    color: white;
+    background-color: #007bff;
+    padding: 5px 10px; /* Padding yang lebih besar */
+    border-radius: 5px;
+    font-size: 14px; /* Ukuran font tombol */
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+.btn .material-icons {
+    font-size: 20px; /* Ukuran ikon */
+    vertical-align: middle; /* Menyelaraskan ikon di tengah baris */
+    margin-bottom: 3px;
+}
+
+.btn-primary {
+    background-color: #007bff; /* Warna background untuk tombol utama */
+}
+
+.btn-primary:hover {
+    background-color: #0056b3; /* Warna background untuk tombol utama saat hover */
+}
+
+.btn-secondary {
+    background-color: #6c757d; /* Warna background untuk tombol sekunder */
+}
+
+.btn-secondary:hover {
+    background-color: #8f8f8f; /* Warna background untuk tombol sekunder saat hover */
+}
+
+.btn-success {
+    background-color: #117131; /* Warna background untuk tombol sekunder */
+}
+
+.btn-success:hover {
+    background-color: #109339; /* Warna background untuk tombol sekunder saat hover */
+}
+
+.btn-warning {
+    background-color: #efd726; /* Warna background untuk tombol sekunder */
+}
+
+.btn-warning:hover {
+    background-color: #e9be00; /* Warna background untuk tombol sekunder saat hover */
+}

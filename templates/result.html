@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="static/result_view.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="shortcut icon" href="static/images/handyman.png" type="image/x-icon">
+    <title>Hasil Rekap</title>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <h2 class="navbar-title">Hasil Ekstraksi Teks MMPI-2</h2>
+        <div class="navbar-buttons">
+            <form action="/proses_file" method="post" style="display:inline;">
+                <button class="btn btn-primary" title="Upload File">
+                    <i class="material-icons">upload_file</i>
+                </button>
+            </form>
+
+            <form id="save-form" action="/save_to_db" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-warning" title="Simpan ke Database">
+                    <i class="material-icons">save</i>
+                </button>
+            </form>
+
+            <form action="/export_excel" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-success" title="Ekspor ke Excel">
+                    <i class="material-icons">file_download</i>
+                </button>
+            </form>
+
+            <form action="/lihat_data" method="get" style="display:inline;">
+                <button class="btn btn-danger" title="Lihat Hasil" target="_blank">
+                    <i class="material-icons">search</i>
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Kontainer untuk scrolling horizontal dan vertikal -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 50px;">No.</th>
+                        <th style="min-width: 50px; max-width: 100px;">Kode Proyek</th>
+                        <th style="min-width: 50px; max-width: 100px;">No Test</th>
+                        <th style="min-width: 50px; max-width: 100px;">Username</th>
+                        <!-- <th style="min-width: 400px; max-width: 400px;">Isi PDF</th> -->
+                        <th style="min-width: 200px; max-width: 600px;">Validitas</th>
+                        <th style="min-width: 230px; max-width: 600px;">Internal Pribadi</th>
+                        <th style="min-width: 300px; max-width: 600px;">Interpersonal</th>
+                        <th style="min-width: 280px; max-width: 600px;">Kapasitas Kerja</th>
+                        <th style="min-width: 300px; max-width: 600px;">Klinis</th>
+                        <th style="min-width: 300px; max-width: 600px;">Kesimpulan</th>
+                        <th style="min-width: 165px; max-width: 600px;">Psikogram</th>
+                        <th style="min-width: 70px; max-width: 300px;">PQ</th>
+                        <th style="min-width: 70px; max-width: 300px;">Tingkat Stres</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Looping data menggunakan template engine -->
+                    {% for item in data %}
+                    <tr>
+                        <td>{{ item.no }}</td>
+                        <td>{{ item.kode_proyek }}</td>
+                        <td>{{ item.no_test }}</td>
+                        <td>{{ item.username }}</td>
+                        <!-- <td>{{ item.hasil_teks }}</td> -->
+                        <td class="validitas">
+                            <p>{{ item.validitas }}</p>
+                        </td>
+                        <td class="internal">
+                            <p>{{ item.internal }}</p>
+                        </td>
+                        <td class="interpersonal">
+                            <p>{{ item.interpersonal }}</p>
+                        </td>
+                        <td class="kap-kerja">
+                            <p>{{ item.kap_kerja }}</p>
+                        </td>
+                        <td class="klinis">
+                            <p>{{ item.klinik }}</p>
+                        </td>
+                        <td class="kesimpulan">
+                            <p>{{ item.kesimpulan }}</p>
+                        </td>
+                        <td class="psikogram">
+                            <p>{{ item.psikogram }}</p>
+                        </td>
+                        <td class="value_psy">
+                            <p>{{ item.nilai_pq }}</p>
+                        </td>
+                        <td class="value_psy">
+                            <p>{{ item.tingkat_stres }}</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="static/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Ambil semua elemen <td> dengan class "klinis"
+            let tdElements = document.querySelectorAll('.klinis');
+
+            tdElements.forEach(function (tdElement) {
+                // Ganti setiap kemunculan '. ' dengan '<br>. '
+                tdElement.innerHTML = tdElement.innerHTML.replace(/\. /g, '<br>. ');
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Ambil semua elemen <td> dengan class "klinis"
+            let tdElements = document.querySelectorAll(['.validitas', '.internal', '.interpersonal', '.kap-kerja', '.kesimpulan', '.psikogram']);
+
+            tdElements.forEach(function (tdElement) {
+                // Ganti setiap kemunculan angka diikuti oleh titik dengan baris baru sebelum angka
+                tdElement.innerHTML = tdElement.innerHTML.replace(/(\d+\.\s)/g, '<br>$1');
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Ambil semua elemen <td> dengan class "klinis"
+            let tdElements = document.querySelectorAll('.psikogram');
+
+            tdElements.forEach(function (tdElement) {
+                // Ganti setiap kemunculan angka 10., 11., atau 12. dengan baris baru sebelum angka tersebut
+                tdElement.innerHTML = tdElement.innerHTML.replace(/(10\.\s?|11\.\s?|12\.\s?)/g, '<br>$1');
+            });
+        });
+    </script>
+
+    <script>
+        document.getElementById('save-form').addEventListener('submit', function (event) {
+            event.preventDefault(); // Mencegah pengiriman formulir default
+
+            // Tampilkan animasi loading
+            Swal.fire({
+                title: 'Menyimpan data...',
+                text: 'Mohon tunggu sebentar.',
+                allowOutsideClick: false, // Mencegah klik di luar popup
+                didOpen: () => {
+                    Swal.showLoading(); // Memunculkan animasi loading
+                }
+            });
+
+            fetch(this.action, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: new URLSearchParams(new FormData(this)).toString(),
+            }).then(response => {
+                Swal.close(); // Menutup animasi loading setelah respons diterima
+                if (response.ok) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: 'Data berhasil disimpan ke database.',
+                    }).then(() => {
+                        // Redirect atau tindakan lainnya
+                        window.location.reload();
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal!',
+                        text: 'Data gagal disimpan ke database.',
+                    });
+                }
+            }).catch(error => {
+                Swal.close(); // Menutup animasi loading jika terjadi error
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error!',
+                    text: 'Terjadi kesalahan yang tidak terduga.',
+                });
+            });
+        });
+    </script>
+
+</body>
+
+</html>

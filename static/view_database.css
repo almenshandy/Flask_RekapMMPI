@@ -1,0 +1,153 @@
+
+/* Membuat container untuk tabel */
+.table-container {
+    width: 100%;
+    height: 85vh; /* Atur tinggi sesuai kebutuhan */
+    overflow-x: auto; /* Scroll horizontal */
+    overflow-y: auto; /* Scroll vertikal */
+    background-color: #f9f9f9; /* Warna latar belakang */
+    border: 1px solid #ddd; /* Border */
+    padding: 10px; /* Padding di sekitar tabel */
+    box-sizing: border-box; /* Memastikan padding tidak menambah ukuran kontainer */
+    margin-bottom: 20px; /* Jarak di bawah tabel */
+}
+
+/* Membuat tabel agar rapi */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px; /* Ukuran font tabel */
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 20px; /* Jarak bawah judul */
+    font-size: 24px; /* Ukuran font judul */
+    color: #333; /* Warna font judul */
+}
+
+th, td {
+    padding: 12px; /* Padding sel tabel */
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+th {
+    background-color: #f2f2f2;
+    text-align: center;
+}
+
+.value_psy {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Tombol Back to Home */
+.button-container {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.center-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px; /* Jarak antara tombol */
+}
+
+/* Navbar container */
+.navbar {
+    background-color: #dc3545;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Title in the navbar */
+.navbar .navbar-title {
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Button container */
+.navbar .button-container {
+    display: flex;
+    align-items: center;
+}
+
+.navbar .button-container form {
+    margin-left: 10px;
+}
+
+/* Search container */
+.navbar .search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-right: 20px;
+}
+
+.navbar .search-container input[type="text"] {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+    width: 200px;
+    /* transition: width 0.3s ease-in-out; */
+}
+
+.navbar .search-container input[type="text"]:focus {
+    width: 300px;
+}
+
+.navbar .search-container button {
+    position: absolute;
+    right: 5px;
+    background: transparent;
+    border: none;
+    color: #007bff;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.navbar .search-container button:hover {
+    color: #0056b3;
+}
+
+/* Buttons in the navbar */
+.navbar .btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #fff;
+    border: none;
+    outline: none;
+    /* transition: background-color 0.3s ease-in-out; */
+}
+
+.navbar .btn-primary {
+    background-color: transparent;
+}
+
+.navbar .btn-primary:hover {
+    background-color: #2929295e;
+}
+
+.navbar .btn-success {
+    background-color: transparent;
+}
+
+.navbar .btn-success:hover {
+    background-color: #2929295e;
+}
+
+.navbar .btn-danger {
+    background-color: transparent;
+}
+
+.navbar .btn-danger:hover {
+    background-color: #2929295e;
+}

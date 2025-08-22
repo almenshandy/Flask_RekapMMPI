@@ -1,0 +1,166 @@
+/* Sticky header styles */
+.sticky-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background-color: white;
+    z-index: 1000;
+    padding: 10px 0;
+    box-shadow: 0 4px 2px -2px gray;
+}
+
+.header-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-logo {
+    margin: 5px;
+}
+
+/* Style untuk container utama */
+.container {
+    margin-top: 100px;
+}
+
+/* Style untuk heading */
+h1 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Style untuk tombol */
+.button-group {
+    display: flex;
+    flex-wrap: wrap; /* Memungkinkan tombol membungkus ke baris berikutnya jika diperlukan */
+    justify-content: center; /* Menjaga tombol tetap berada di tengah */
+    gap: 10px; /* Menambahkan jarak antar tombol */
+    max-width: 80%; /* Membatasi lebar maksimum kontainer tombol */
+    margin: 0 auto; /* Menjaga kontainer tombol di tengah */
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    margin: 0 1px; /* Berikan margin horizontal antar tombol */
+    width: 200px;
+    padding: 10px;
+}
+
+.btn-block {
+    margin-bottom: 15px;
+}
+
+.btn .material-icons {
+    margin-right: 10px;
+    font-size: 2rem;
+}
+
+/* Warna 3 tombol teratas */
+.btn-primary {
+    background-color: #ef1c1c;
+    border-color: #c50e20;
+}
+
+.btn-primary:hover {
+    background-color: #c50e20;
+    border-color: #950b19;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #32373b;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+.btn-swap {
+    color: white !important;
+    background-color: #d8b401;
+    border-color: #b39813;
+}
+
+.btn-swap:hover {
+    background-color: #b39813;
+    border-color: #b39813;
+}
+
+.btn-assessment {
+    color: white !important;
+    background-color: #ac0ed8;
+    border-color: #8f0ab4;
+}
+
+.btn-assessment:hover {
+    background-color: #8f0ab4;
+    border-color: #8605a9;
+}
+
+.btn-disc3 {
+    color: white !important;
+    background-color: #1db1b7;
+    border-color: #0c878b;
+}
+
+.btn-disc3:hover {
+    background-color: #0c878b;
+    border-color: #0c878b;
+}
+
+
+/* Button Row 2 */
+.btn-convert {
+    color: white !important;
+    background-color: #076bef;
+    border-color: #052e63;
+}
+
+.btn-convert:hover {
+    background-color: #0046a3;
+    border-color: #0046a3;
+}
+
+.btn-merge {
+    color: white !important;
+    background-color: #f0451a;
+    border-color: #75220d;
+}
+
+.btn-merge:hover {
+    background-color: #b23414;
+    border-color: #b23414;
+}
+
+/* Ensure the icon color stays white
+.btn.btn-merge .material-icons, .btn.btn-convert .material-icons {
+    color: white !important;
+} */
+
+
+/* Footer styling */
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    padding-top: 15px;
+    background-color:transparent;
+    font-size: 14px;
+    color: #6c757d;
+}
+
+footer a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}

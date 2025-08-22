@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="static/view_database.css">
+    <link rel="shortcut icon" href="static/images/handyman.png" type="image/x-icon">
+    <title>Database</title>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-title">Isi Rekapitulasi MMPI-2 ({{ row_count }} Baris)</div>
+        <div class="search-container">
+            <form action="/search" method="get">
+                <input type="text" placeholder="Search..." name="query">
+                <button type="submit"><i class="material-icons">search</i></button>
+            </form>
+        </div>
+        <div class="button-container">
+            <form action="/" method="get" style="display:inline;">
+                <button class="btn btn-primary" title="Beranda">
+                    <i class="material-icons">home</i>
+                </button>
+            </form>
+            <form action="/db_to_excel" method="post" id="download-form" style="display:inline;">
+                <input type="hidden" name="selected_data" id="selected_data">
+                <button class="btn btn-success" title="Unduh Data Terpilih">
+                    <i class="material-icons">download</i>
+                </button>
+            </form>
+            <!-- <form action="/hapus_data" method="get" style="display:inline;">
+                <button class="btn btn-danger" title="Hapus Data">
+                    <i class="material-icons">delete_forever</i>
+                </button>
+            </form> -->
+        </div>
+    </nav>
+
+
+    <div class="container">
+        <!-- Kontainer untuk scrolling horizontal dan vertikal -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 10px;">No.</th>
+                        <th style="min-width: 60px; max-width: 100px;">Kode Proyek</th>
+                        <th style="min-width: 60px; max-width: 100px;">No Test</th>
+                        <th style="min-width: 50px; max-width: 100px;">Username</th>
+                        <th style="min-width: 150px; max-width: 300px;">Validitas</th>
+                        <th style="min-width: 230px; max-width: 600px;">Internal Pribadi</th>
+                        <th style="min-width: 280px; max-width: 600px;">Interpersonal</th>
+                        <th style="min-width: 320px; max-width: 600px;">Kapasitas Kerja</th>
+                        <th style="min-width: 300px; max-width: 600px;">Klinis</th>
+                        <th style="min-width: 300px; max-width: 600px;">Kesimpulan</th>
+                        <th style="min-width: 165px; max-width: 600px;">Psikogram</th>
+                        <th style="min-width: 40px; max-width: 300px;">PQ</th>
+                        <th style="min-width: 40px; max-width: 300px;">Tingkat Stres</th>
+                        <th style="min-width: 70px; max-width: 300px;">Diunggah Pada</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        <td>{{ row[0] }}</td>
+                        <td>{{ row[1] }}</td>
+                        <td>{{ row[2] }}</td>
+                        <td>{{ row[3] }}</td>
+                        <td class="validitas">{{ row[4] }}</td>
+                        <td class="internal">{{ row[5] }}</td>
+                        <td class="interpersonal">{{ row[6] }}</td>
+                        <td class="kap-kerja">{{ row[7] }}</td>
+                        <td class="klinis">{{ row[8] }}</td>
+                        <td class="kesimpulan">{{ row[9] }}</td>
+                        <td class="psikogram">{{ row[10] }}</td>
+                        <td class="value_psy">{{ row[11] }}</td>
+                        <td class="value_psy">{{ row[12] }}</td>
+                        <td>{{ row[13] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="static/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Ambil semua elemen <td> dengan class "text-td"
+            let tdElements = document.querySelectorAll('.klinis');
+
+            tdElements.forEach(function (tdElement) {
+                // Ganti setiap kemunculan '. ' dengan '<br>. '
+                tdElement.innerHTML = tdElement.innerHTML.replace(/\. /g, '<br>. ');
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Ambil semua elemen <td> dengan class "text-td"
+            let tdElements = document.querySelectorAll(['.validitas', '.internal', '.interpersonal', '.kesimpulan', '.psikogram']);
+
+            tdElements.forEach(function (tdElement) {
+                // Ganti setiap kemunculan angka diikuti oleh titik dengan baris baru sebelum angka
+                tdElement.innerHTML = tdElement.innerHTML.replace(/(\d+\.\s)/g, '<br>$1');
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Ambil semua elemen <td> dengan class "text-td"
+            let tdElements = document.querySelectorAll('.psikogram');
+
+            tdElements.forEach(function (tdElement) {
+                // Ganti setiap kemunculan angka 10., 11., atau 12. dengan baris baru sebelum angka tersebut
+                tdElement.innerHTML = tdElement.innerHTML.replace(/(10\.\s?|11\.\s?|12\.\s?)/g, '<br>$1');
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let psikogramElements = document.querySelectorAll(['.validitas', '.internal', '.interpersonal', '.kap-kerja', '.klinis', '.kesimpulan', '.psikogram']);
+            psikogramElements.forEach(function (element) {
+                let htmlContent = element.innerHTML;
+                let updatedContent = htmlContent.replace(/<br>\s*(?=1\. )/g, '');
+                element.innerHTML = updatedContent;
+            });
+        });
+    </script>
+
+    <!-- JS Untuk Halaman -->
+    <script>
+        document.querySelector('form[action="/hapus_data"]').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            Swal.fire({
+                title: 'Apakah Anda yakin?',
+                text: "Data yang sudah dihapus tidak bisa dikembalikan!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Ya, hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.submit();
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // Ketika tombol download diklik, ambil semua checklist yang dicentang dan simpan ID ke input hidden
+        document.querySelector('form[action="/db_to_excel"]').addEventListener('submit', function (event) {
+            var selectedIds = [];
+            document.querySelectorAll('input[name="data_checkbox"]:checked').forEach(function (checkbox) {
+                selectedIds.push(checkbox.value);
+            });
+            document.getElementById('selected_data').value = selectedIds.join(',');
+        });
+    </script>
+
+    
+</body>
+
+</html>

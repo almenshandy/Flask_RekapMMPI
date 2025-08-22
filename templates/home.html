@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="static/home.css">
+    <link rel="shortcut icon" href="static/images/handyman.png" type="image/x-icon">
+    <title>Beranda</title>
+</head>
+
+<body>
+    <!-- Sticky Header -->
+    <header class="sticky-header">
+        <div class="header-content">
+            <img src="static/images/logo_qhrmi.jpg" width="15%" alt="QHRMI Logo" class="header-logo">
+        </div>
+    </header>
+    
+    <div class="container text-center">
+        <!-- <h1 style="margin-top: 40px;">MMPI-2</h1> -->
+        <img src="static/images/mmpi-2_logo.jpg" width="12%" alt="MMPI2 Logo" class="header-logo" style="margin-top: 10px;">
+        <div class="button-group">
+            <a href="{{ url_for('swap_pdf_mmpi2') }}" class="btn btn-swap btn-lg" title="Swap Halaman MMPI-2">
+                <i class="material-icons">swap_vert</i> Swap PDF
+            </a>
+            <a href="{{ url_for('upload_file') }}" class="btn btn-primary btn-lg" title="Upload PDF & Ekstraksi Teks">
+                <i class="material-icons">document_scanner</i> Rekap MMPI-2
+            </a>
+        </div>
+        <br><br>
+    </div>
+    <footer class="mt-5">
+        <p>&copy; 2024 <a href="https://quantum-hrm.com/">PT. Quantum HRM Internasional.</a> All rights reserved. |
+            <strong>Developed By Almendaris Shandy P</strong></p>
+    </footer>
+</body>
+
+</html>

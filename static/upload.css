@@ -1,0 +1,89 @@
+/* Reset some default styles */
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Container styling */
+.container {
+    max-width: 400px;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    /* Added margin for spacing around the container */
+    margin: 20px;
+}
+
+/* Logo styling */
+.logo {
+    margin-bottom: 20px; /* Adjusted spacing below the logo */
+}
+
+.logo-img {
+    max-width: 150px;
+    height: auto;
+}
+
+/* Form styling */
+form {
+    width: 100%;
+    /* Added margin to separate multiple forms */
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+input[type="file"] {
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    padding: 10px;
+    width: 100%;
+}
+
+button {
+    background-color: #dc3545;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    padding: 10px 0;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    /* Adjusted margin for spacing between buttons */
+    margin-bottom: 5px;
+}
+
+button:hover {
+    background-color: #a10f1e;
+}
+
+/* Footer styling */
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+    background-color: #f8f9fa;
+    font-size: 14px;
+    color: #6c757d;
+}
+
+footer a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
